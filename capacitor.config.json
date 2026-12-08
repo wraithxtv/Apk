@@ -1,6 +1,1 @@
-{
-  "appId": "es.autoescuelafacil.app",
-  "appName": "Autoescuela Fácil",
-  "webDir": "www",
-  "bundledWebRuntime": false
-}
+{"appId":"es.autoescuelafacil.app","appName":"Autoescuela Fácil","webDir":"www"}
