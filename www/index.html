@@ -1,1 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b35">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Autoescuela Fácil</title>
+<style>
+:root{--green:#174b35;--green2:#23734e;--mint:#e8f5ed;--ink:#17251d;--muted:#52645a;--line:#d8e4dc;--bg:#f5f8f6;--white:#fff;--red:#a12b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px max(18px,calc((100vw - 1080px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:white;color:var(--green);width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;font-weight:800}
+h1{font-size:clamp(23px,4vw,32px);margin:0}header p{margin:2px 0 0;color:#d9eee1;font-size:15px}
+main{max-width:1080px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+select,button{font:inherit;border-radius:12px;border:2px solid var(--line);padding:11px 14px;background:white;color:var(--ink)}
+button{cursor:pointer;font-weight:700}button.primary{background:var(--green2);color:white;border-color:var(--green2)}button:focus,select:focus{outline:4px solid #f3c969;outline-offset:2px}
+h2{font-size:25px;margin:24px 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 8px #153d2c0a}
+.tile{min-height:145px;text-align:left}.tile .ico{font-size:30px;display:block;margin-bottom:8px}.tile strong{display:block;font-size:20px}.tile span{color:var(--muted);font-size:15px}
+.progress{height:12px;background:#e1eae4;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:#26945b;width:0}
+.pill{display:inline-block;background:var(--mint);color:var(--green);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:700}
+.hidden{display:none!important}.lesson{max-width:760px;margin:auto}.sign{font-size:62px;text-align:center;padding:18px;background:#fff7e9;border-radius:16px;margin:12px auto;max-width:250px}
+.answers{display:grid;gap:10px;margin:14px 0}.answers button{text-align:left;min-height:54px}.feedback{padding:14px;border-radius:12px;margin-top:12px}.good{background:#e5f6eb;color:#14532d}.bad{background:#fff0ed;color:#8b2525}
+footer{max-width:1080px;margin:auto;padding:0 16px 32px;color:var(--muted);font-size:14px}
+a{color:var(--green2)}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+@media(max-width:520px){body{font-size:17px}.card{padding:15px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">🚗</div><div><h1>AUTOESCUELA FÁCIL</h1><p id="tagline">Aprende a conducir a tu ritmo</p></div></div></header>
+<main>
+<div class="top">
+  <div><span class="pill" id="edition">EDICIÓN 1.0 · 2026</span><p class="muted" id="welcome">¡Hola! Hoy puedes aprender algo nuevo.</p></div>
+  <label><span id="languageLabel">Idioma</span>:
+    <select id="lang"><option value="es">Español</option><option value="ca">Català</option></select>
+  </label>
+</div>
 
+<section id="home">
+<h2 id="chooseTitle">¿Qué quieres hacer?</h2>
+<div class="grid">
+<button class="card tile" onclick="show('study')"><span class="ico">📘</span><strong id="studyTitle">Estudiar</strong><span id="studyDesc">Aprende las normas paso a paso.</span></button>
+<button class="card tile" onclick="show('signs')"><span class="ico">🚦</span><strong id="signTitle">Señales</strong><span id="signDesc">Conoce las señales de tráfico.</span></button>
+<button class="card tile" onclick="show('quiz')"><span class="ico">✍️</span><strong id="quizTitle">Practicar preguntas</strong><span id="quizDesc">Responde sin límite de tiempo.</span></button>
+<button class="card tile" onclick="show('progress')"><span class="ico">📈</span><strong id="progressTitle">Mi progreso</strong><span id="progressDesc">Mira lo que ya has aprendido.</span></button>
+</div>
+<h2 id="permitTitle">Elige tu permiso</h2>
+<div id="permits" class="grid"></div>
+</section>
+
+<section id="study" class="hidden">
+<div class="bar"><button onclick="show('home')" id="back1">← Inicio</button><span class="pill" id="selectedPermit">Permiso B</span></div>
+<div class="card lesson"><h2 id="lessonTitle">La señal de STOP</h2><div class="sign" aria-label="Señal de STOP">🛑</div>
+<p id="lessonText">Cuando ves una señal de STOP, debes parar completamente el vehículo.</p>
+<p><strong id="rememberLabel">Recuerda:</strong> <span id="rememberText">STOP significa detenerse.</span></p>
+<div class="bar"><button class="primary" onclick="speakLesson()" id="listen">🔊 Escuchar explicación</button><button onclick="show('quiz')" id="tryQuestion">Practicar esta pregunta</button></div>
+</div></section>
+
+<section id="signs" class="hidden">
+<div class="bar"><button onclick="show('home')" id="back2">← Inicio</button></div>
+<h2 id="signsHeading">Señales importantes</h2>
+<div class="grid">
+<div class="card"><div class="sign">🛑</div><strong>STOP</strong><p id="stopExplain">Debes parar completamente.</p></div>
+<div class="card"><div class="sign">🔻</div><strong id="yieldName">Ceda el paso</strong><p id="yieldExplain">Deja pasar a los vehículos que tienen prioridad.</p></div>
+<div class="card"><div class="sign">⛔</div><strong id="noEntry">Entrada prohibida</strong><p id="noEntryExplain">No puedes entrar por ese lado.</p></div>
+</div></section>
+
+<section id="quiz" class="hidden">
+<div class="bar"><button onclick="show('home')" id="back3">← Inicio</button><span class="pill" id="questionCounter">Pregunta 1</span></div>
+<div class="card lesson"><h2 id="question">¿Qué debes hacer ante una señal de STOP?</h2><div class="sign">🛑</div><div id="answers" class="answers"></div><div id="feedback" aria-live="polite"></div><div class="bar"><button class="primary hidden" id="next" onclick="nextQuestion()">Siguiente pregunta →</button><button onclick="speakQuestion()" id="listenQuestion">🔊 Escuchar pregunta</button></div></div>
+</section>
+
+<section id="progress" class="hidden">
+<div class="bar"><button onclick="show('home')" id="back4">← Inicio</button></div>
+<h2 id="myProgress">Mi progreso</h2><div class="card"><strong id="completedLabel">Preguntas acertadas</strong><h2 id="score">0</h2><div class="progress"><div id="progressBar"></div></div><p class="muted" id="progressNote">Practica con calma. Puedes repetir las preguntas.</p><button class="primary" onclick="show('quiz')" id="continue">Seguir practicando</button></div>
+</section>
+</main>
+<footer><p id="disclaimer">Material educativo de práctica. No es un examen oficial ni sustituye la formación de una autoescuela. Las normas y requisitos deben comprobarse en las fuentes oficiales de la DGT y el BOE.</p>
+<p>Fuentes oficiales: <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/" target="_blank" rel="noopener">DGT</a> · <a href="https://www.boe.es/" target="_blank" rel="noopener">BOE</a></p></footer>
+<script>
+const permits=[
+["AM","Ciclomotores"],["A1","Motocicletas hasta 125 cm³"],["A2","Motocicletas de potencia limitada"],["A","Motocicletas"],["B","Coches"],["B+E","Coche con remolque"],["C1","Camiones ligeros"],["C1+E","Camión ligero con remolque"],["C","Camiones"],["C+E","Camión con remolque"],["D1","Autobuses pequeños"],["D1+E","Autobús pequeño con remolque"],["D","Autobuses"],["D+E","Autobús con remolque"],["LCM","Vehículos para personas con movilidad reducida"],["LVA","Vehículos agrícolas"],["ADR","Mercancías peligrosas"]];
+const questions=[
+{q:{es:"¿Qué debes hacer ante una señal de STOP?",ca:"Què has de fer davant d'un senyal de STOP?"},a:[{es:"Seguir sin parar.",ca:"Continuar sense aturar-te."},{es:"Parar completamente.",ca:"Aturar-te completament."},{es:"Tocar el claxon.",ca:"Tocar el clàxon."}],correct:1,why:{es:"STOP significa detenerse. Debes parar y comprobar que puedes continuar con seguridad.",ca:"STOP vol dir aturar-se. Has de parar i comprovar que pots continuar amb seguretat."}},
+{q:{es:"¿Qué debes hacer si el semáforo está en rojo?",ca:"Què has de fer si el semàfor està en vermell?"},a:[{es:"Parar antes de la línea.",ca:"Aturar-te abans de la línia."},{es:"Acelerar.",ca:"Accelerar."},{es:"Pasar si no vienen coches.",ca:"Passar si no venen cotxes."}],correct:0,why:{es:"Con la luz roja debes detenerte antes de la línea de detención o del semáforo.",ca:"Amb el llum vermell t'has d'aturar abans de la línia de detenció o del semàfor."}},
+{q:{es:"¿Para qué sirve el cinturón de seguridad?",ca:"Per a què serveix el cinturó de seguretat?"},a:[{es:"Para ir más rápido.",ca:"Per anar més ràpid."},{es:"Para reducir lesiones en un accidente.",ca:"Per reduir lesions en un accident."},{es:"Para ahorrar combustible.",ca:"Per estalviar combustible."}],correct:1,why:{es:"El cinturón ayuda a sujetar el cuerpo y reduce el riesgo de lesiones.",ca:"El cinturó ajuda a subjectar el cos i redueix el risc de lesions."}}
+];
+let lang="es",qi=0,correct=0,answered=false,permit="B";
+const $=id=>document.getElementById(id);
+function show(id){["home","study","signs","quiz","progress"].forEach(x=>$(x).classList.toggle("hidden",x!==id));if(id==="quiz")renderQuestion();if(id==="progress")renderProgress();window.scrollTo(0,0)}
+function renderPermits(){$("permits").innerHTML=permits.map(p=>`<button class="card tile" onclick="selectPermit('${p[0]}')"><span class="pill">${p[0]}</span><strong>${p[1]}</strong><span>${lang==="es"?"Ver programa de estudio":"Veure el programa d'estudi"}</span></button>`).join("")}
+function selectPermit(p){permit=p;$("selectedPermit").textContent=(lang==="es"?"Permiso ":"Permís ")+p;show("study")}
+function speak(text){if(!("speechSynthesis"in window)){alert(lang==="es"?"Tu navegador no admite lectura en voz alta.":"El teu navegador no admet la lectura en veu alta.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==="es"?"es-ES":"ca-ES";speechSynthesis.speak(u)}
+function speakLesson(){speak($("lessonTitle").textContent+". "+$("lessonText").textContent+" "+$("rememberText").textContent)}
+function speakQuestion(){let q=questions[qi];speak(q.q[lang]+" "+q.a.map((x,i)=>(i+1)+". "+x[lang]).join(". "))}
+function renderQuestion(){answered=false;let q=questions[qi];$("question").textContent=q.q[lang];$("questionCounter").textContent=(lang==="es"?"Pregunta ":"Pregunta ")+(qi+1)+" / "+questions.length;$("feedback").innerHTML="";$("next").classList.add("hidden");$("answers").innerHTML=q.a.map((a,i)=>`<button onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a[lang]}</button>`).join("")}
+function answer(i){if(answered)return;answered=true;let q=questions[qi],ok=i===q.correct;if(ok)correct++;$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?(lang==="es"?"¡Muy bien! ":"Molt bé! "):(lang==="es"?"Vamos a aprender. ":"Continuem aprenent. "))+q.why[lang];$("next").classList.remove("hidden");$("answers").querySelectorAll("button").forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.style.borderColor="#26945b";});}
+function nextQuestion(){qi=(qi+1)%questions.length;renderQuestion();renderProgress()}
+function renderProgress(){$("score").textContent=correct;$("progressBar").style.width=Math.min(100,correct/questions.length*100)+"%"}
+const translations={es:{tagline:"Aprende a conducir a tu ritmo",welcome:"¡Hola! Hoy puedes aprender algo nuevo.",languageLabel:"Idioma",chooseTitle:"¿Qué quieres hacer?",studyTitle:"Estudiar",studyDesc:"Aprende las normas paso a paso.",signTitle:"Señales",signDesc:"Conoce las señales de tráfico.",quizTitle:"Practicar preguntas",quizDesc:"Responde sin límite de tiempo.",progressTitle:"Mi progreso",progressDesc:"Mira lo que ya has aprendido.",permitTitle:"Elige tu permiso",back:"← Inicio",lessonTitle:"La señal de STOP",lessonText:"Cuando ves una señal de STOP, debes parar completamente el vehículo.",rememberLabel:"Recuerda:",rememberText:"STOP significa detenerse.",listen:"🔊 Escuchar explicación",tryQuestion:"Practicar esta pregunta",signsHeading:"Señales importantes",stopExplain:"Debes parar completamente.",yieldName:"Ceda el paso",yieldExplain:"Deja pasar a los vehículos que tienen prioridad.",noEntry:"Entrada prohibida",noEntryExplain:"No puedes entrar por ese lado.",myProgress:"Mi progreso",completedLabel:"Preguntas acertadas",progressNote:"Practica con calma. Puedes repetir las preguntas.",continue:"Seguir practicando",disclaimer:"Material educativo de práctica. No es un examen oficial ni sustituye la formación de una autoescuela. Las normas y requisitos deben comprobarse en las fuentes oficiales de la DGT y el BOE."},
+ca:{tagline:"Aprèn a conduir al teu ritme",welcome:"Hola! Avui pots aprendre una cosa nova.",languageLabel:"Idioma",chooseTitle:"Què vols fer?",studyTitle:"Estudiar",studyDesc:"Aprèn les normes pas a pas.",signTitle:"Senyals",signDesc:"Coneix els senyals de trànsit.",quizTitle:"Practicar preguntes",quizDesc:"Respon sense límit de temps.",progressTitle:"El meu progrés",progressDesc:"Mira què has après.",permitTitle:"Tria el teu permís",back:"← Inici",lessonTitle:"El senyal de STOP",lessonText:"Quan veus un senyal de STOP, has d'aturar completament el vehicle.",rememberLabel:"Recorda:",rememberText:"STOP vol dir aturar-se.",listen:"🔊 Escoltar l'explicació",tryQuestion:"Practicar aquesta pregunta",signsHeading:"Senyals importants",stopExplain:"Has d'aturar-te completament.",yieldName:"Cediu el pas",yieldExplain:"Deixa passar els vehicles que tenen prioritat.",noEntry:"Entrada prohibida",noEntryExplain:"No pots entrar per aquest costat.",myProgress:"El meu progrés",completedLabel:"Preguntes encertades",progressNote:"Practica amb calma. Pots repetir les preguntes.",continue:"Continuar practicant",disclaimer:"Material educatiu de pràctica. No és un examen oficial ni substitueix la formació d'una autoescola. Les normes i els requisits s'han de comprovar a les fonts oficials de la DGT i el BOE."}};
+function setLanguage(l){lang=l;document.documentElement.lang=l;Object.entries(translations[l]).forEach(([k,v])=>{if($(k))$(k).textContent=v});["back1","back2","back3","back4"].forEach(id=>$(id).textContent=translations[l].back);renderPermits();if(!$("quiz").classList.contains("hidden"))renderQuestion()}
+$("lang").addEventListener("change",e=>setLanguage(e.target.value));
+renderPermits();setLanguage("es");
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "Autoescuela Fácil",
+  "short_name": "Autoescuela Fácil",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#174b35",
+  "lang": "es"
+}
